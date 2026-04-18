@@ -36,14 +36,7 @@ namespace InventoryManagementSystem
         private void FormMain_Load(object sender, EventArgs e)
         {
 
-            cnSettings db = new cnSettings(_config);
-            if (db.TestConnection(out string msg))
-                MessageBox.Show(msg);
-            else
-                MessageBox.Show("Error: " + msg);
-
-            db.AddStock(1, 10, "New delivery", "admin");
-            dataGridView1.DataSource = db.GetStock();
+            
 
 
         }
@@ -60,7 +53,8 @@ namespace InventoryManagementSystem
 
         private void dashboardToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            OpenForm(new frmDashboard());
+            
+            OpenForm(new frmDashboard(_config));
         }
     }
 }

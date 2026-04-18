@@ -37,9 +37,7 @@
             usersToolStripMenuItem = new ToolStripMenuItem();
             userManagementToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1 = new MenuStrip();
-            dataGridView1 = new DataGridView();
             menuStrip1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -105,21 +103,12 @@
             menuStrip1.TabIndex = 14;
             menuStrip1.Text = "menuStrip1";
             // 
-            // dataGridView1
-            // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(45, 55);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(937, 490);
-            dataGridView1.TabIndex = 16;
-            // 
             // frmMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ControlLightLight;
             ClientSize = new Size(1090, 790);
-            Controls.Add(dataGridView1);
             Controls.Add(menuStrip1);
             Controls.Add(label1);
             IsMdiContainer = true;
@@ -133,7 +122,6 @@
             Load += FormMain_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -148,6 +136,5 @@
         private ToolStripMenuItem usersToolStripMenuItem;
         private ToolStripMenuItem userManagementToolStripMenuItem;
         private MenuStrip menuStrip1;
-        private DataGridView dataGridView1;
     }
 }
