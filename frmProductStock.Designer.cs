@@ -45,8 +45,8 @@
             textBox1 = new TextBox();
             button1 = new Button();
             groupBox4 = new GroupBox();
-            dataGridView2 = new DataGridView();
             label3 = new Label();
+            dataGridView2 = new DataGridView();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -59,9 +59,9 @@
             // 
             dataGridView1.BackgroundColor = Color.FromArgb(64, 64, 64);
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(8, 22);
+            dataGridView1.Location = new Point(9, 22);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(863, 510);
+            dataGridView1.Size = new Size(836, 510);
             dataGridView1.TabIndex = 17;
             dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
@@ -74,7 +74,7 @@
             groupBox1.ForeColor = Color.FloralWhite;
             groupBox1.Location = new Point(137, 12);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(877, 557);
+            groupBox1.Size = new Size(854, 557);
             groupBox1.TabIndex = 18;
             groupBox1.TabStop = false;
             groupBox1.Text = "PRODUCT LIST";
@@ -85,7 +85,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 9F);
             label1.ForeColor = Color.FloralWhite;
-            label1.Location = new Point(765, 535);
+            label1.Location = new Point(738, 535);
             label1.Name = "label1";
             label1.Size = new Size(106, 15);
             label1.TabIndex = 23;
@@ -213,9 +213,9 @@
             groupBox3.FlatStyle = FlatStyle.Flat;
             groupBox3.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             groupBox3.ForeColor = Color.FloralWhite;
-            groupBox3.Location = new Point(1020, 12);
+            groupBox3.Location = new Point(997, 12);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(246, 130);
+            groupBox3.Size = new Size(290, 130);
             groupBox3.TabIndex = 24;
             groupBox3.TabStop = false;
             groupBox3.Text = "SEARCH ITEM";
@@ -223,24 +223,24 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(10, 51);
+            comboBox1.Location = new Point(12, 54);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(226, 23);
+            comboBox1.Size = new Size(269, 23);
             comboBox1.TabIndex = 33;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(10, 22);
+            textBox1.Location = new Point(12, 25);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(226, 23);
+            textBox1.Size = new Size(269, 23);
             textBox1.TabIndex = 31;
             // 
             // button1
             // 
             button1.ForeColor = Color.DimGray;
-            button1.Location = new Point(10, 80);
+            button1.Location = new Point(12, 83);
             button1.Name = "button1";
-            button1.Size = new Size(226, 26);
+            button1.Size = new Size(269, 26);
             button1.TabIndex = 32;
             button1.Text = "&SEARCH";
             button1.UseVisualStyleBackColor = true;
@@ -252,32 +252,32 @@
             groupBox4.FlatStyle = FlatStyle.Flat;
             groupBox4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             groupBox4.ForeColor = Color.FloralWhite;
-            groupBox4.Location = new Point(1020, 148);
+            groupBox4.Location = new Point(997, 148);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(246, 421);
+            groupBox4.Size = new Size(290, 421);
             groupBox4.TabIndex = 34;
             groupBox4.TabStop = false;
             groupBox4.Text = "ITEM HISTORY";
-            // 
-            // dataGridView2
-            // 
-            dataGridView2.BackgroundColor = Color.FromArgb(64, 64, 64);
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(10, 22);
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.Size = new Size(225, 374);
-            dataGridView2.TabIndex = 19;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9F);
             label3.ForeColor = Color.FloralWhite;
-            label3.Location = new Point(129, 399);
+            label3.Location = new Point(178, 399);
             label3.Name = "label3";
             label3.Size = new Size(106, 15);
             label3.TabIndex = 24;
             label3.Text = "Total Products: 107";
+            // 
+            // dataGridView2
+            // 
+            dataGridView2.BackgroundColor = Color.FromArgb(64, 64, 64);
+            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView2.Location = new Point(8, 22);
+            dataGridView2.Name = "dataGridView2";
+            dataGridView2.Size = new Size(276, 374);
+            dataGridView2.TabIndex = 19;
             // 
             // frmProductStock
             // 
@@ -285,7 +285,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackColor = Color.FromArgb(64, 64, 64);
-            ClientSize = new Size(1278, 578);
+            ClientSize = new Size(1301, 578);
             ControlBox = false;
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
@@ -297,7 +297,7 @@
             MinimizeBox = false;
             Name = "frmProductStock";
             StartPosition = FormStartPosition.CenterScreen;
-            Load += frmDashboard_Load;
+            Load += frmProductStock_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
@@ -309,6 +309,20 @@
             groupBox4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
             ResumeLayout(false);
+        }
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+            // intentionally empty
+        }
+
+        private void groupBox2_Enter(object sender, EventArgs e)
+        {
+            // intentionally empty
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // intentionally empty
         }
 
         #endregion
@@ -332,4 +346,5 @@
         private Label label3;
         private DataGridView dataGridView2;
     }
+
 }

@@ -1,4 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
+using System;
+using System.Data;
+using System.Drawing;
+using System.Windows.Forms;
 
 namespace InventoryManagementSystem
 {
@@ -12,16 +16,81 @@ namespace InventoryManagementSystem
             InitializeComponent();
             _config = config;
             _db = new cnSettings(_config);
+
+            this.Load += frmProductStock_Load;
         }
 
-        private void frmDashboard_Load(object sender, EventArgs e)
+        // =========================
+        // FORM LOAD
+        // =========================
+        private void frmProductStock_Load(object sender, EventArgs e)
         {
-            dataGridView1.DataSource = _db.GetProducts();
+            LoadProducts();
 
-            // =========================
-            // BASIC GRID SETUP
-            // =========================
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dataGridView1.CellPainting += dataGridView1_CellPainting;
+            dataGridView1.CellClick += dataGridView1_CellClick;
+
+            // FIX: Grid2 behaves like Grid1
+            dataGridView2.CellClick += dataGridView2_CellClick;
+            dataGridView2.CellMouseDown += dataGridView2_CellMouseDown;
+
+            SetupGrid1();
+        }
+
+        // =========================
+        // LOAD PRODUCTS
+        // =========================
+        private void LoadProducts()
+        {
+            DataTable dt = _db.GetProducts();
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                ShowEmptyGrid(dataGridView1, "NO RECORDS FOUND");
+                return;
+            }
+
+            dataGridView1.DataSource = dt;
+
+            if (dataGridView1.Columns.Contains("reorderlevel"))
+                dataGridView1.Columns["reorderlevel"].HeaderText = "LIMIT";
+
+            if (dataGridView1.Columns.Contains("unitprice"))
+                dataGridView1.Columns["unitprice"].HeaderText = "PRICE";
+
+            if (dataGridView1.Columns.Contains("stockstatus"))
+                dataGridView1.Columns["stockstatus"].HeaderText = "INSTOCK";
+
+            MakeHeadersUpperCase(dataGridView1);
+        }
+
+        // =========================
+        // GRID 1 SETUP
+        // =========================
+        private void SetupGrid1()
+        {
+            if (dataGridView1.Columns.Count == 0) return;
+
+            dataGridView1.BackgroundColor = Color.FromArgb(25, 25, 25);
+            dataGridView1.BorderStyle = BorderStyle.None;
+            dataGridView1.GridColor = Color.FromArgb(50, 50, 50);
+
+            dataGridView1.EnableHeadersVisualStyles = false;
+
+            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(35, 35, 35);
+            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView1.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI Semibold", 10, FontStyle.Bold);
+
+            dataGridView1.ColumnHeadersHeight = 40;
+
+            dataGridView1.DefaultCellStyle.BackColor = Color.FromArgb(30, 30, 30);
+            dataGridView1.DefaultCellStyle.ForeColor = Color.Gainsboro;
+            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.Gainsboro;
+            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.Black;
+
+            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(40, 40, 40);
+
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.MultiSelect = false;
@@ -29,107 +98,251 @@ namespace InventoryManagementSystem
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.AllowUserToResizeRows = false;
 
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.GridColor = Color.FromArgb(235, 235, 235);
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
 
-            // =========================
-            // HEADER STYLE (CLEAN DARK)
-            // =========================
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(30, 30, 30);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 11);
-            dataGridView1.ColumnHeadersHeight = 40;
+            if (dataGridView1.Columns.Contains("productid"))
+                dataGridView1.Columns["productid"].Visible = false;
+        }
 
-            // =========================
-            // ROW STYLE
-            // =========================
-            dataGridView1.DefaultCellStyle.Font = new Font("Segoe UI", 10);
-            dataGridView1.DefaultCellStyle.BackColor = Color.White;
-            dataGridView1.DefaultCellStyle.ForeColor = Color.FromArgb(50, 50, 50);
+        // =========================
+        // PRODUCT CLICK
+        // =========================
+        private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
 
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.Black;
+            var cell = dataGridView1.Rows[e.RowIndex].Cells["productid"];
+            if (cell?.Value == null) return;
 
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 248, 248);
-            dataGridView1.RowTemplate.Height = 35;
-
-            // =========================
-            // COLUMN SETUP (BASED ON SP)
-            // =========================
-
-            // Hide ID (internal use only)
-            dataGridView1.Columns["productid"].Visible = false;
-
-            // Rename headers
-            dataGridView1.Columns["productname"].HeaderText = "Product";
-            dataGridView1.Columns["category"].HeaderText = "Category";
-            dataGridView1.Columns["suppliername"].HeaderText = "Supplier";
-            dataGridView1.Columns["sku"].HeaderText = "SKU";
-            dataGridView1.Columns["unitprice"].HeaderText = "Price";
-            dataGridView1.Columns["stock"].HeaderText = "Stock";
-            dataGridView1.Columns["reorderlevel"].HeaderText = "Restock Limit";
-            dataGridView1.Columns["stockstatus"].HeaderText = "Status";
-            dataGridView1.Columns["status"].HeaderText = "Active";
-
-            // =========================
-            // FORMATTING
-            // =========================
-            dataGridView1.Columns["unitprice"].DefaultCellStyle.Format = "₱#,##0.00";
-
-            dataGridView1.Columns["unitprice"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleRight;
-
-            dataGridView1.Columns["stock"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            dataGridView1.Columns["reorderlevel"].DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            // =========================
-            // CONDITIONAL FORMATTING
-            // =========================
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+            if (int.TryParse(cell.Value.ToString(), out int productId))
             {
-                int stock = Convert.ToInt32(row.Cells["stock"].Value);
-                int limit = Convert.ToInt32(row.Cells["reorderlevel"].Value);
+                LoadStockHistory(productId);
+            }
+        }
 
-                if (stock == 0)
+        // =========================
+        // GRID2 CLICK (FIXED BEHAVIOR LIKE GRID1)
+        // =========================
+        private void dataGridView2_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            SelectGrid2Row(e.RowIndex);
+        }
+
+        
+
+        private void dataGridView2_CellMouseDown(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            dataGridView2.ClearSelection();
+            dataGridView2.Rows[e.RowIndex].Selected = true;
+
+            foreach (DataGridViewCell cell in dataGridView2.Rows[e.RowIndex].Cells)
+            {
+                if (cell.Visible)
                 {
-                    row.DefaultCellStyle.BackColor = Color.FromArgb(255, 235, 235);
-                    row.DefaultCellStyle.ForeColor = Color.FromArgb(150, 0, 0);
-                }
-                else if (stock <= limit)
-                {
-                    row.DefaultCellStyle.BackColor = Color.FromArgb(255, 248, 220);
+                    dataGridView2.CurrentCell = cell;
+                    break;
                 }
             }
+        }
+
+        private void SelectGrid2Row(int rowIndex)
+        {
+            dataGridView2.ClearSelection();
+            dataGridView2.Rows[rowIndex].Selected = true;
+
+            // find first visible column
+            foreach (DataGridViewCell cell in dataGridView2.Rows[rowIndex].Cells)
+            {
+                if (cell.Visible)
+                {
+                    dataGridView2.CurrentCell = cell;
+                    break;
+                }
+            }
+        }
+
+        // =========================
+        // LOAD STOCK HISTORY
+        // =========================
+        private void LoadStockHistory(int productId)
+        {
+            DataTable dt = _db.GetStockHistory(productId);
+
+            if (dt == null || dt.Rows.Count == 0)
+            {
+                ShowEmptyGrid(dataGridView2, "NO RECORDS FOUND");
+                return;
+            }
+
+            dataGridView2.DataSource = null;
+
+            dataGridView2.AutoGenerateColumns = true;
+            dataGridView2.DataSource = dt;
+
+            ApplyGrid2Theme();
 
             // =========================
-            // FIX HEADER SELECTION BUG
+            // FORCE SCROLL BEHAVIOR
             // =========================
-            dataGridView1.ColumnHeadersDefaultCellStyle.SelectionBackColor =
-                dataGridView1.ColumnHeadersDefaultCellStyle.BackColor;
+            dataGridView2.ScrollBars = ScrollBars.Both;
+            dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            dataGridView2.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
 
-            dataGridView1.ColumnHeadersDefaultCellStyle.SelectionForeColor =
-                dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor;
+            // =========================
+            // HIDE UNNECESSARY COLUMNS
+            // =========================
+            if (dataGridView2.Columns.Contains("movementid"))
+                dataGridView2.Columns["movementid"].Visible = false;
 
+            if (dataGridView2.Columns.Contains("productname"))
+                dataGridView2.Columns["productname"].Visible = false;
+
+            if (dataGridView2.Columns.Contains("createdby"))
+                dataGridView2.Columns["createdby"].Visible = false;
+
+            if (dataGridView2.Columns.Contains("remarks"))
+                dataGridView2.Columns["remarks"].Visible = false;
+
+            // =========================
+            // FIX HEADER NAME
+            // =========================
+            if (dataGridView2.Columns.Contains("movementtype"))
+                dataGridView2.Columns["movementtype"].HeaderText = "TYPE";
+
+            MakeHeadersUpperCase(dataGridView2);
+
+            // =========================
+            // SAFE SELECTION RESET
+            // =========================
+            dataGridView2.ClearSelection();
+
+            // =========================
+            // FORCE ROW CLICK BEHAVIOR READY
+            // =========================
+            dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView2.MultiSelect = false;
+            dataGridView2.ReadOnly = true;
         }
 
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
 
+
+        // =========================
+        // GRID 2 THEME
+        // =========================
+        private void ApplyGrid2Theme()
+        {
+            dataGridView2.BackgroundColor = Color.FromArgb(25, 25, 25);
+            dataGridView2.BorderStyle = BorderStyle.None;
+            dataGridView2.GridColor = Color.FromArgb(50, 50, 50);
+
+            dataGridView2.EnableHeadersVisualStyles = false;
+
+            dataGridView2.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(35, 35, 35);
+            dataGridView2.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView2.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI Semibold", 10, FontStyle.Bold);
+
+            dataGridView2.ColumnHeadersHeight = 40;
+
+            dataGridView2.DefaultCellStyle.BackColor = Color.FromArgb(30, 30, 30);
+            dataGridView2.DefaultCellStyle.ForeColor = Color.Gainsboro;
+            dataGridView2.DefaultCellStyle.SelectionBackColor = Color.Gainsboro;
+            dataGridView2.DefaultCellStyle.SelectionForeColor = Color.Black;
+
+            dataGridView2.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(40, 40, 40);
+
+            dataGridView2.RowHeadersVisible = false;
+            dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView2.MultiSelect = false;
+            dataGridView2.ReadOnly = true;
+            dataGridView2.AllowUserToAddRows = false;
+            dataGridView2.AllowUserToResizeRows = false;
         }
 
-        private void groupBox1_Enter(object sender, EventArgs e)
+        // =========================
+        // HEADERS TO UPPERCASE
+        // =========================
+        private void MakeHeadersUpperCase(DataGridView dgv)
         {
-
+            foreach (DataGridViewColumn col in dgv.Columns)
+            {
+                if (col.HeaderText != null)
+                    col.HeaderText = col.HeaderText.ToUpper();
+            }
         }
 
-        private void groupBox2_Enter(object sender, EventArgs e)
+        // =========================
+        // STATUS DOT
+        // =========================
+        private void dataGridView1_CellPainting(object sender, DataGridViewCellPaintingEventArgs e)
         {
+            if (e.RowIndex < 0) return;
 
+            if (dataGridView1.Columns[e.ColumnIndex].Name == "status")
+            {
+                e.PaintBackground(e.CellBounds, true);
+
+                string value = e.FormattedValue?.ToString()?.ToLower();
+
+                Color dotColor = Color.Gray;
+
+                if (value == "active")
+                    dotColor = Color.LimeGreen;
+                else if (value == "inactive")
+                    dotColor = Color.Red;
+
+                int size = 12;
+
+                int x = e.CellBounds.X + (e.CellBounds.Width - size) / 2;
+                int y = e.CellBounds.Y + (e.CellBounds.Height - size) / 2;
+
+                using (Brush brush = new SolidBrush(dotColor))
+                {
+                    e.Graphics.SmoothingMode =
+                        System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
+                    e.Graphics.FillEllipse(brush, x, y, size, size);
+                }
+
+                using (Pen pen = new Pen(Color.Black, 1))
+                {
+                    e.Graphics.DrawEllipse(pen, x, y, size, size);
+                }
+
+                e.Handled = true;
+            }
+        }
+
+        // =========================
+        // EMPTY GRID (ONLY ONE VERSION)
+        // =========================
+        private void ShowEmptyGrid(DataGridView dgv, string message)
+        {
+            dgv.DataSource = null;
+            dgv.Rows.Clear();
+            dgv.Columns.Clear();
+
+            dgv.AutoGenerateColumns = false;
+
+            dgv.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "empty",
+                HeaderText = "",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+
+            dgv.Rows.Add(message);
+
+            dgv.Rows[0].DefaultCellStyle.ForeColor = Color.Gray;
+            dgv.Rows[0].DefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Italic);
+            dgv.Rows[0].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+
+            dgv.ClearSelection();
+            dgv.Enabled = false;
         }
     }
 }

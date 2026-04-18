@@ -15,7 +15,7 @@ namespace InventoryManagementSystem
             _config = config;
         }
 
-
+        
         private void OpenForm(Form form)
         {
             foreach (Form f in this.MdiChildren)
