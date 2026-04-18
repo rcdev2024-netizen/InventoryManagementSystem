@@ -28,14 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             label1 = new Label();
-            contextMenuStrip1 = new ContextMenuStrip(components);
-            contextMenuStrip2 = new ContextMenuStrip(components);
-            testToolStripMenuItem = new ToolStripMenuItem();
-            contextMenuStrip3 = new ContextMenuStrip(components);
-            testToolStripMenuItem1 = new ToolStripMenuItem();
-            menuStrip1 = new MenuStrip();
             dashboardToolStripMenuItem = new ToolStripMenuItem();
             inventoryToolStripMenuItem = new ToolStripMenuItem();
             supplierToolStripMenuItem = new ToolStripMenuItem();
@@ -43,8 +36,7 @@
             productsToolStripMenuItem = new ToolStripMenuItem();
             usersToolStripMenuItem = new ToolStripMenuItem();
             userManagementToolStripMenuItem = new ToolStripMenuItem();
-            contextMenuStrip2.SuspendLayout();
-            contextMenuStrip3.SuspendLayout();
+            menuStrip1 = new MenuStrip();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -56,44 +48,6 @@
             label1.Size = new Size(64, 15);
             label1.TabIndex = 10;
             label1.Text = "Dashboard";
-            // 
-            // contextMenuStrip1
-            // 
-            contextMenuStrip1.Name = "contextMenuStrip1";
-            contextMenuStrip1.Size = new Size(61, 4);
-            // 
-            // contextMenuStrip2
-            // 
-            contextMenuStrip2.Items.AddRange(new ToolStripItem[] { testToolStripMenuItem });
-            contextMenuStrip2.Name = "contextMenuStrip2";
-            contextMenuStrip2.Size = new Size(94, 26);
-            // 
-            // testToolStripMenuItem
-            // 
-            testToolStripMenuItem.Name = "testToolStripMenuItem";
-            testToolStripMenuItem.Size = new Size(93, 22);
-            testToolStripMenuItem.Text = "test";
-            // 
-            // contextMenuStrip3
-            // 
-            contextMenuStrip3.Items.AddRange(new ToolStripItem[] { testToolStripMenuItem1 });
-            contextMenuStrip3.Name = "contextMenuStrip3";
-            contextMenuStrip3.Size = new Size(94, 26);
-            // 
-            // testToolStripMenuItem1
-            // 
-            testToolStripMenuItem1.Name = "testToolStripMenuItem1";
-            testToolStripMenuItem1.Size = new Size(93, 22);
-            testToolStripMenuItem1.Text = "test";
-            // 
-            // menuStrip1
-            // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { dashboardToolStripMenuItem, inventoryToolStripMenuItem, usersToolStripMenuItem });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1090, 24);
-            menuStrip1.TabIndex = 14;
-            menuStrip1.Text = "menuStrip1";
             // 
             // dashboardToolStripMenuItem
             // 
@@ -112,19 +66,19 @@
             // supplierToolStripMenuItem
             // 
             supplierToolStripMenuItem.Name = "supplierToolStripMenuItem";
-            supplierToolStripMenuItem.Size = new Size(180, 22);
+            supplierToolStripMenuItem.Size = new Size(122, 22);
             supplierToolStripMenuItem.Text = "Supplier";
             // 
             // categoryToolStripMenuItem
             // 
             categoryToolStripMenuItem.Name = "categoryToolStripMenuItem";
-            categoryToolStripMenuItem.Size = new Size(180, 22);
+            categoryToolStripMenuItem.Size = new Size(122, 22);
             categoryToolStripMenuItem.Text = "Category";
             // 
             // productsToolStripMenuItem
             // 
             productsToolStripMenuItem.Name = "productsToolStripMenuItem";
-            productsToolStripMenuItem.Size = new Size(180, 22);
+            productsToolStripMenuItem.Size = new Size(122, 22);
             productsToolStripMenuItem.Text = "Products";
             // 
             // usersToolStripMenuItem
@@ -139,6 +93,15 @@
             userManagementToolStripMenuItem.Name = "userManagementToolStripMenuItem";
             userManagementToolStripMenuItem.Size = new Size(171, 22);
             userManagementToolStripMenuItem.Text = "User Management";
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { dashboardToolStripMenuItem, inventoryToolStripMenuItem, usersToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1090, 24);
+            menuStrip1.TabIndex = 14;
+            menuStrip1.Text = "menuStrip1";
             // 
             // frmMain
             // 
@@ -156,9 +119,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "AUTOLINE CAR ACCESORRIES & PARTS  -  INVENTORY SYSTEM";
             WindowState = FormWindowState.Maximized;
-            Load += Form1_Load;
-            contextMenuStrip2.ResumeLayout(false);
-            contextMenuStrip3.ResumeLayout(false);
+            Load += FormMain_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);
@@ -167,18 +128,13 @@
 
         #endregion
         private Label label1;
-        private ContextMenuStrip contextMenuStrip1;
-        private ContextMenuStrip contextMenuStrip2;
-        private ToolStripMenuItem testToolStripMenuItem;
-        private ContextMenuStrip contextMenuStrip3;
-        private ToolStripMenuItem testToolStripMenuItem1;
-        private MenuStrip menuStrip1;
+        private ToolStripMenuItem dashboardToolStripMenuItem;
         private ToolStripMenuItem inventoryToolStripMenuItem;
         private ToolStripMenuItem supplierToolStripMenuItem;
         private ToolStripMenuItem categoryToolStripMenuItem;
         private ToolStripMenuItem productsToolStripMenuItem;
-        private ToolStripMenuItem dashboardToolStripMenuItem;
         private ToolStripMenuItem usersToolStripMenuItem;
         private ToolStripMenuItem userManagementToolStripMenuItem;
+        private MenuStrip menuStrip1;
     }
 }

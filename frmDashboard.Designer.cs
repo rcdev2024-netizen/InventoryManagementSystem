@@ -30,16 +30,17 @@
         {
             SuspendLayout();
             // 
-            // Form2
+            // frmDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
             ClientSize = new Size(800, 450);
             ControlBox = false;
-            Name = "Form2";
+            Name = "frmDashboard";
             StartPosition = FormStartPosition.CenterParent;
             WindowState = FormWindowState.Maximized;
+            Load += frmDashboard_Load;
             ResumeLayout(false);
         }
 
