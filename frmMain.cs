@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using static System.Windows.Forms.DataFormats;
-using Microsoft.Data.SqlClient;
+
 namespace InventoryManagementSystem
 {
 
@@ -8,23 +8,7 @@ namespace InventoryManagementSystem
     {
         private readonly IConfiguration _config;
 
-        private void TestConnection()
-        {
-            string connStr = _config.GetConnectionString("InventoryDB");
-
-            using (SqlConnection conn = new SqlConnection(connStr))
-            {
-                try
-                {
-                    conn.Open();
-                    MessageBox.Show("Connection successful!");
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show("Connection failed: " + ex.Message);
-                }
-            }
-        }
+      
         public frmMain(IConfiguration config)
         {
             InitializeComponent();
@@ -51,9 +35,17 @@ namespace InventoryManagementSystem
 
         private void FormMain_Load(object sender, EventArgs e)
         {
-            //string conn = _config.GetConnectionString("InventoryDB");
-            //MessageBox.Show(conn);
-            TestConnection();
+
+            cnSettings db = new cnSettings(_config);
+            if (db.TestConnection(out string msg))
+                MessageBox.Show(msg);
+            else
+                MessageBox.Show("Error: " + msg);
+
+            db.AddStock(1, 10, "New delivery", "admin");
+            dataGridView1.DataSource = db.GetStock();
+
+
         }
 
         private void label2_Click(object sender, EventArgs e)
