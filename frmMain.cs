@@ -8,14 +8,14 @@ namespace InventoryManagementSystem
     {
         private readonly IConfiguration _config;
 
-      
+
         public frmMain(IConfiguration config)
         {
             InitializeComponent();
             _config = config;
         }
 
-    
+
         private void OpenForm(Form form)
         {
             foreach (Form f in this.MdiChildren)
@@ -30,13 +30,13 @@ namespace InventoryManagementSystem
             form.MdiParent = this;
             form.Show();
         }
-    
-        
+
+
 
         private void FormMain_Load(object sender, EventArgs e)
         {
 
-            
+            this.IsMdiContainer = true;
 
 
         }
@@ -53,8 +53,13 @@ namespace InventoryManagementSystem
 
         private void dashboardToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
-            OpenForm(new frmDashboard(_config));
+
+
+        }
+
+        private void productsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OpenForm(new frmProductStock(_config));
         }
     }
 }

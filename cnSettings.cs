@@ -107,6 +107,22 @@ namespace InventoryManagementSystem
             }
         }
 
+
+        // ✅ GET STOCK
+        public DataTable GetProducts()
+        {
+            using (var conn = GetConnection())
+            using (var cmd = new SqlCommand("sp_GetProducts", conn))
+            using (var da = new SqlDataAdapter(cmd))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                DataTable dt = new DataTable();
+                da.Fill(dt);
+                return dt;
+            }
+        }
+
         // ✅ GET STOCK HISTORY
         public DataTable GetStockHistory(int? productId = null)
         {
